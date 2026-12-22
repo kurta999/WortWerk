@@ -19,8 +19,13 @@ Android 8.0 vagy újabb rendszer szükséges. A Xiaomi 15T Pro készüléken val
 5. A **Megtanultam** gombbal jelöld meg a szót. A jelölés visszavonható.
 
 A **Szó választása** gombbal közvetlenül bármelyik szókártyára ugorhatsz.
+Húzd balra a képernyőt a következő, jobbra az előző szókártyához.
 
 A főnevek névelőjét — der, die, das — is tanuld meg a szóval együtt.
+
+## Német olvasmányok
+
+A főoldalon nyisd meg a **Német olvasmányok** részt. 24 hétköznapi és munkahelyi témájú A2–B1 szintű szöveg közül választhatsz. A **Felolvasás** gomb az egész szöveget felolvassa, a **Leállítás** gomb megállítja. Koppints bármelyik német szóra, hogy egy felugró ablakban lásd a magyar jelentését és külön is meghallgathasd.
 
 ## Párosító gyakorlat
 

@@ -8,10 +8,13 @@ Native Java with Android framework views, minSdk 26, targetSdk 36, compile SDK 3
 | --- | --- |
 | `app/src/main/java/hu/wortwerk/MainActivity.java` | Screens, navigation, TTS and local preferences |
 | `app/src/main/java/hu/wortwerk/Vocabulary.java` | Vocabulary loader |
+| `app/src/main/java/hu/wortwerk/Reading.java` | Reading loader and word-translation offsets |
 | `app/src/main/java/hu/wortwerk/MatchingRound.java` | Matching and scoring state |
 | `app/src/main/java/hu/wortwerk/PracticeDeck.java` | Select unseen words for each practice round |
 | `app/src/main/assets/vocabulary.txt` | Bilingual content |
+| `app/src/main/assets/readings.txt` | German A2–B1 texts and contextual Hungarian word translations |
 | `app/src/test/java/hu/wortwerk/LearningTest.java` | Twelve data/behavior tests |
+| `app/src/test/java/hu/wortwerk/ReadingTest.java` | Two reading and translation coverage tests |
 | `.github/workflows/android.yml` | CI and automatic prerelease delivery |
 | `docs/screenshots/` | Actual emulator screenshots |
 
@@ -28,16 +31,29 @@ Each category currently contains 100 words. Word IDs use the category ID and ent
 
 Use a noun's article in the German field. Keep Hungarian meanings unique within a category so matching exercises remain unambiguous.
 
+## Edit readings
+
+The UTF-8 `readings.txt` asset contains original German texts. Each reading starts with a Hungarian topic title and CEFR level. German words and their contextual Hungarian meanings are separated by a tilde. Use underscores for spaces inside a Hungarian translation and a blank line for a new paragraph.
+
+```text
+#Reggeli rutin|A2
+Ich~én trinke~iszom einen~egy Kaffee.~kávét
+```
+
+The loader removes the annotations for the visible German text and text-to-speech. It retains a translation and character range for each word so it can be tapped independently. Run the reading tests after editing the asset.
+
 ## Tests
 
 ```sh
 bash ./gradlew :app:testDebugUnitTest :app:lintDebug
 ```
 
-Tests cover missing selections, wrong answers, duplicate matches, scoring, shuffled column integrity, 500-entry vocabulary completeness, malformed data, all-category practice coverage, resumed and restarted practice cycles, short remainders and legacy word IDs.
+Tests cover missing selections, wrong answers, duplicate matches, scoring, shuffled column integrity, 500-entry vocabulary completeness, malformed data, all-category practice coverage, resumed and restarted practice cycles, short remainders, legacy word IDs and complete translation coverage for all 24 readings.
 
 Manual device checklist:
 - Browse all categories and sample sentences.
+- Swipe between word cards in both directions.
+- Open a reading, tap a German word for its translation and try full-text speech and stop.
 - Mark/unmark learned words and restart the app.
 - Finish a round with correct and incorrect answers.
 - Rotate during a round; selected/matched words and attempts should survive.
@@ -59,7 +75,7 @@ The script does not run JUnit or lint. Standard Gradle builds and CI are the pri
 
 ## Screenshots
 
-Version 1.1.0 images were captured at 1080 × 2400 on the `medium_phone` Android 16 emulator. They are unmodified app screenshots; they are not Xiaomi HyperOS screenshots. The results image was captured after completing a real matching round.
+Version 1.2.0 screenshots were captured at 1080 × 2400 on the `medium_phone` Android 16 emulator. The gallery includes the home screen, compact flashcard, word selector, readings list, reading controls, translation popup, matching exercise and result.
 
 To replace a screenshot, navigate to the intended app screen, then:
 

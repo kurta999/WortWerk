@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Added horizontal swipe navigation to all vocabulary categories.
+- Reduced button, heading and flashcard sizes and placed previous/next buttons side by side.
+- Removed the home-screen slogan.
+- Added 24 offline A2–B1 German readings with full-text speech and contextual Hungarian translations for individual words.
+
 ## 1.1.1
 
 - Added an About dialog with author kurta999 and a button to open the GitHub repository.
